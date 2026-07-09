@@ -1,0 +1,22 @@
+version: '3.8'
+
+services:
+  server:
+    build: .
+    container_name: dam_server
+    ports:
+      - "3001:3001"
+    environment:
+      - NODE_ENV=production
+      - PORT=3001
+      - DATABASE_URL=postgresql://user:password@db:5432/mydatabase
+    volumes:
+      - ./uploads:/app/uploads
+      - ./firebase-service-account.json:/app/firebase-service-account.json
+    networks:
+      - dam_network
+
+networks:
+  dam_network:
+    external: true
+

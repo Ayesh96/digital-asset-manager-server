@@ -1,0 +1,22 @@
+{
+  "compilerOptions": {
+    "target": "ES2020", // modern JS features
+    "module": "CommonJS", // compile to CommonJS for Node
+    "lib": ["ES2020"],
+    "strict": true,
+    "moduleResolution": "node",
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true,
+    "outDir": "./dist", // compiled JS output
+    "baseUrl": "./src",
+    "paths": {
+      "@core/*": ["core/*"],
+      "@api/*": ["api/*"],
+      "@config/*": ["config/*"],
+      "@core/email/*": ["core/email/*"],
+    }
+  },
+  "include": ["./src/**/*.ts"], // compile all TS files
+  "exclude": ["node_modules"]
+}
